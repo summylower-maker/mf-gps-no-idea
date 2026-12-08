@@ -21,6 +21,9 @@ def output_path() -> Path:
 
 def main() -> int:
     text = entry_path().read_text(encoding="utf-8")
+    if not text.strip():
+        print("entry.txt is empty, nothing to deliver", file=sys.stderr)
+        return 1
     target = output_path()
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8")
